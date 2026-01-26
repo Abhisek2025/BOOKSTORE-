@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import banner from "../assets/banner.png";
+import banner from "../../public/Banner.png";
 
 function Banner() {
   const navigate = useNavigate();
