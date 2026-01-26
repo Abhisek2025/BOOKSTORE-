@@ -17,13 +17,9 @@ function Books() {
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-<<<<<<< HEAD
-        const res = await axios.get("https://bookstore-host-l2xo.onrender.com/books");
-=======
         const res = await axios.get(
           "https://bookstore-host-l2xo.onrender.com/books"
         );
->>>>>>> 0150ecd (Updated Frontend Part)
         setBooks(res.data);
       } catch (err) {
         setError("Failed to load books");
