@@ -12,7 +12,7 @@ import CareerPage from "./Career/CareerPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 //Dashboard Pages
-import DashboardPage from "./dashboard/DashboardPage.jsx";
+import DashboardPage from "./components/DashboardPage.jsx";
 import Profile from "./components/Profile.jsx";
 import Books from "./components/Books.jsx";
 import Settings from "./components/Setting.jsx";
