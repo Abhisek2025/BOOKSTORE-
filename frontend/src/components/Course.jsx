@@ -13,7 +13,7 @@ function Course() {
   useEffect(() => {
     const getBooks = async () => {
       try {
-        const res = await axios.get("https://bookstore-host-l2xo.onrender.com");
+        const res = await axios.get("https://bookstore-host-l2xo.onrender.com/books");
         setBooks(res.data);
       } catch (error) {
         console.log("Error fetching books:", error.message);

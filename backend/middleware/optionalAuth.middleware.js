@@ -3,20 +3,16 @@ import jwt from "jsonwebtoken";
 const optionalAuth = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
-  // 👤 Guest user
-  if (!authHeader) {
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
     req.user = null;
     return next();
   }
 
-  const token = authHeader.split(" ")[1];
-
   try {
-    // 🔐 Verify token
+    const token = authHeader.split(" ")[1];
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded; // logged-in user
-  } catch (error) {
-    // ❌ Invalid / expired token
+    req.user = decoded; // ✅ THIS IS WHAT YOUR CONTROLLER NEEDS
+  } catch (err) {
     req.user = null;
   }
 

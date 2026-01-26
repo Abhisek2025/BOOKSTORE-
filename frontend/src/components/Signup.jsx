@@ -30,7 +30,7 @@ function Signup() {
     };
 
     try {
-      await axios.post("https://bookstore-host-l2xo.onrender.com", userInfo);
+      await axios.post("https://bookstore-host-l2xo.onrender.com/users/signup", userInfo);
 
       toast.success("Account created successfully! Please login.");
 

@@ -1,19 +1,29 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { motion } from "framer-motion";
-import { FiBookOpen, FiSearch } from "react-icons/fi";
+import { FiSearch } from "react-icons/fi";
 
 function Books() {
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("all"); // all | free | paid
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // 🔹 FETCH BOOKS FROM API
+  // 🛒 SIMPLE CART
+  const [cart, setCart] = useState([]);
+
+  // 🔹 FETCH BOOKS
   useEffect(() => {
     const fetchBooks = async () => {
       try {
+<<<<<<< HEAD
         const res = await axios.get("https://bookstore-host-l2xo.onrender.com/books");
+=======
+        const res = await axios.get(
+          "https://bookstore-host-l2xo.onrender.com/books"
+        );
+>>>>>>> 0150ecd (Updated Frontend Part)
         setBooks(res.data);
       } catch (err) {
         setError("Failed to load books");
@@ -25,31 +35,40 @@ function Books() {
     fetchBooks();
   }, []);
 
-  const filteredBooks = books.filter((book) =>
-    book.title.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const statusStyle = (status) => {
-    switch (status) {
-      case "Completed":
-        return "bg-emerald-100 text-emerald-700";
-      case "Reading":
-        return "bg-blue-100 text-blue-700";
-      default:
-        return "bg-slate-100 text-slate-600";
-    }
+  // ➕ ADD TO CART
+  const addToCart = (book) => {
+    if (cart.find((item) => item._id === book._id)) return;
+    setCart([...cart, book]);
   };
 
-  // 🔹 LOADING STATE
+  // 🔍 FILTER LOGIC
+  const filteredBooks = books
+    .filter(
+      (book) =>
+        book.title?.toLowerCase().includes(search.toLowerCase()) ||
+        book.name?.toLowerCase().includes(search.toLowerCase())
+    )
+    .filter((book) => {
+      if (filter === "free") return book.price === 0 || book.category === "Free";
+      if (filter === "paid") return book.price > 0;
+      return true;
+    });
+
+  // 🔹 LOADING
   if (loading) {
     return (
-      <div className="bg-white rounded-2xl p-10 shadow text-center">
-        <p className="text-slate-500">Loading books...</p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {[...Array(8)].map((_, i) => (
+          <div
+            key={i}
+            className="h-72 bg-slate-200 animate-pulse rounded-2xl"
+          />
+        ))}
       </div>
     );
   }
 
-  // 🔹 ERROR STATE
+  // 🔹 ERROR
   if (error) {
     return (
       <div className="bg-white rounded-2xl p-10 shadow text-center text-red-500">
@@ -62,10 +81,39 @@ function Books() {
     <div>
       {/* HEADER */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
-        <h1 className="text-2xl font-bold text-slate-800">My Books</h1>
+        <h1 className="text-3xl font-extrabold text-slate-800">
+          📚 Books
+        </h1>
+
+        {/* CART COUNT */}
+        <div className="bg-pink-500 text-white px-5 py-2 rounded-full font-semibold">
+          🛒 Cart: {cart.length}
+        </div>
+      </div>
+
+      {/* MENU + SEARCH */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+        {/* MENU */}
+        <div className="flex gap-3">
+          {["all", "free", "paid"].map((type) => (
+            <button
+              key={type}
+              onClick={() => setFilter(type)}
+              className={`px-5 py-2 rounded-full font-medium transition ${
+                filter === type
+                  ? "bg-pink-500 text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              {type === "all" && "All"}
+              {type === "free" && "Free"}
+              {type === "paid" && "Paid"}
+            </button>
+          ))}
+        </div>
 
         {/* SEARCH */}
-        <div className="relative w-full md:w-72">
+        <div className="relative w-full md:w-80">
           <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
@@ -73,65 +121,70 @@ function Books() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="
-              w-full pl-10 pr-4 py-2 rounded-xl
+              w-full pl-10 pr-4 py-3 rounded-full
               bg-slate-100 outline-none
-              focus:ring-2 focus:ring-blue-500
+              focus:ring-2 focus:ring-pink-500
             "
           />
         </div>
       </div>
 
-      {/* EMPTY STATE */}
+      {/* EMPTY */}
       {filteredBooks.length === 0 ? (
-        <div className="bg-white rounded-2xl p-10 text-center shadow">
-          <FiBookOpen className="mx-auto text-4xl text-slate-400 mb-3" />
-          <p className="text-slate-500">No books found</p>
+        <div className="bg-white rounded-2xl p-12 text-center shadow">
+          <p className="text-slate-500 text-lg">No books found 📭</p>
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {filteredBooks.map((book, index) => (
             <motion.div
               key={book._id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
-              whileHover={{ y: -4 }}
+              whileHover={{ scale: 1.05 }}
               className="
                 bg-white rounded-2xl shadow-md
-                p-5 border border-slate-100
-                hover:shadow-xl transition
+                overflow-hidden
+                hover:shadow-2xl transition
               "
             >
-              {/* ICON */}
-              <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
-                <FiBookOpen />
-              </div>
-
-              {/* TITLE */}
-              <h3 className="font-semibold text-slate-800 mb-1">
-                {book.title}
-              </h3>
-
-              {/* STATUS */}
-              <span
-                className={`inline-block text-xs px-3 py-1 rounded-full mb-4 ${statusStyle(
-                  book.status
-                )}`}
-              >
-                {book.status}
-              </span>
-
-              {/* PROGRESS */}
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div
-                  className="h-2 rounded-full bg-blue-500 transition-all"
-                  style={{ width: `${book.progress || 0}%` }}
+              {/* IMAGE */}
+              <div className="h-56 bg-gray-100 overflow-hidden">
+                <img
+                  src={book.image || "/placeholder-book.png"}
+                  alt={book.title || book.name}
+                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
                 />
               </div>
 
-              <p className="text-xs text-slate-500 mt-2">
-                Progress: {book.progress || 0}%
-              </p>
+              {/* CONTENT */}
+              <div className="p-5">
+                <h3 className="font-bold text-lg text-slate-800 line-clamp-1">
+                  {book.title || book.name}
+                </h3>
+
+                <p className="text-sm text-slate-500 mb-4">
+                  {book.author || "Unknown Author"}
+                </p>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-pink-600 font-bold text-lg">
+                    {book.price === 0 || book.category === "Free"
+                      ? "Free"
+                      : `₹${book.price}`}
+                  </span>
+
+                  {book.price > 0 && (
+                    <button
+                      onClick={() => addToCart(book)}
+                      className="text-sm px-4 py-1 rounded-full bg-pink-500 text-white hover:bg-pink-600 transition"
+                    >
+                      Add to Cart
+                    </button>
+                  )}
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>

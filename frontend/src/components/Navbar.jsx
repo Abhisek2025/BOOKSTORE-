@@ -19,8 +19,7 @@ function Navbar() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
-  const userName =
-    authUser?.user?.fullName || authUser?.fullName || "";
+  const userName = authUser?.user?.fullName || authUser?.fullName || "";
 
   // Sticky navbar
   useEffect(() => {
@@ -42,11 +41,21 @@ function Navbar() {
 
   const navItem = (
     <>
-      <li><Link to="/">Home</Link></li>
-      <li><Link to="/course">Course</Link></li>
-      <li><Link to="/contact">Contact</Link></li>
-      <li><Link to="/about">About</Link></li>
-      <li><Link to="/career">Career</Link></li>
+      <li>
+        <Link to="/">Home</Link>
+      </li>
+      <li>
+        <Link to="/course">Course</Link>
+      </li>
+      <li>
+        <Link to="/contact">Contact</Link>
+      </li>
+      <li>
+        <Link to="/about">About</Link>
+      </li>
+      <li>
+        <Link to="/career">Career</Link>
+      </li>
     </>
   );
 
@@ -61,7 +70,6 @@ function Navbar() {
     >
       <div className="px-4 mx-auto max-w-screen-2xl md:px-20">
         <div className="py-2 navbar">
-
           {/* LEFT */}
           <div className="navbar-start gap-2">
             <div className="dropdown">
@@ -91,7 +99,6 @@ function Navbar() {
 
           {/* RIGHT */}
           <div className="gap-4 navbar-end">
-
             {/* SEARCH */}
             <div className="relative hidden md:block">
               <FaSearch className="absolute text-gray-400 -translate-y-1/2 left-4 top-1/2" />
@@ -106,7 +113,11 @@ function Navbar() {
 
             {/* THEME TOGGLE (DaisyUI) */}
             <label className="swap swap-rotate">
-              <input type="checkbox" className="theme-controller" value="dark" />
+              <input
+                type="checkbox"
+                className="theme-controller"
+                value="dark"
+              />
               <FaSun className="swap-off text-xl text-yellow-500" />
               <FaMoon className="swap-on text-xl text-indigo-400" />
             </label>
@@ -114,12 +125,9 @@ function Navbar() {
             {/* AUTH */}
             {authUser ? (
               <div className="flex items-center gap-3">
-
                 {/* USER NAME ONLY */}
                 <div className="hidden sm:block">
-                  <p className="text-sm font-semibold">
-                    {userName}
-                  </p>
+                  <p className="text-sm font-semibold">{userName}</p>
                 </div>
 
                 {/* AVATAR DROPDOWN */}
@@ -136,9 +144,12 @@ function Navbar() {
                     className="w-64 p-4 mt-3 shadow-xl menu dropdown-content bg-base-100 dark:bg-base-200 rounded-2xl"
                   >
                     {/* NAME ONLY */}
-                    <li className="pointer-events-none">
+                    <li className="flex items-center gap-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white px-4 py-2 rounded-full shadow">
+                      <span className="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center font-bold uppercase">
+                        {userName?.charAt(0)}
+                      </span>
                       <span className="text-sm font-semibold">
-                        {userName}
+                        Hi, {userName}
                       </span>
                     </li>
 
@@ -153,21 +164,30 @@ function Navbar() {
                     </li>
 
                     <li>
-                      <Link to="/dashboard/profile" className="flex items-center gap-3">
+                      <Link
+                        to="/dashboard/profile"
+                        className="flex items-center gap-3"
+                      >
                         <FaUser className="text-pink-500" />
-                        My Profile
+                        Profile
                       </Link>
                     </li>
 
                     <li>
-                      <Link to="/dashboard/books" className="flex items-center gap-3">
+                      <Link
+                        to="/dashboard/books"
+                        className="flex items-center gap-3"
+                      >
                         <FaBook className="text-pink-500" />
                         My Books
                       </Link>
                     </li>
 
                     <li>
-                      <Link to="/dashboard/settings" className="flex items-center gap-3">
+                      <Link
+                        to="/dashboard/settings"
+                        className="flex items-center gap-3"
+                      >
                         <FaCog className="text-pink-500" />
                         Settings
                       </Link>

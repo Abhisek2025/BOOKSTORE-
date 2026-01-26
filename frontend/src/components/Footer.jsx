@@ -25,7 +25,7 @@ function Footer() {
       setLoading(true);
 
       const res = await axios.post(
-        "https://bookstore-host-l2xo.onrender.com",
+        "https://bookstore-host-l2xo.onrender.com/api/footer/subscribe",
         { email }
       );
 

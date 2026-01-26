@@ -16,10 +16,9 @@ function SearchResults() {
     const token = localStorage.getItem("token");
 
     axios
-      .get(`https://bookstore-host-l2xo.onrender.com`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+      .get(`https://bookstore-host-l2xo.onrender.com/books/search?q=${query}`, {
+       headers: token ? { Authorization: `Bearer ${token}` } : {}
+
       })
       .then((res) => setBooks(res.data.books))
       .catch((err) => console.error(err));

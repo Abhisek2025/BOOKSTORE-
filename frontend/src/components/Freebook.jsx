@@ -8,7 +8,7 @@ function Freebook() {
   useEffect(() => {
     const getBook = async () => {
       try {
-        const res = await axios.get("https://bookstore-host-l2xo.onrender.com");
+        const res = await axios.get("https://bookstore-host-l2xo.onrender.com/books");
 
         const freeBooks = res.data.filter(
           (item) => item.category?.toLowerCase() === "free"

@@ -25,7 +25,7 @@ function JobApplicationForm({ jobTitle = "" }) {
       formData.append("coverLetter", data.coverLetter);
       formData.append("resume", data.resume[0]);
 
-      const res = await fetch("https://bookstore-host-l2xo.onrender.com", {
+      const res = await fetch("https://bookstore-host-l2xo.onrender.com/api/job/apply", {
         method: "POST",
         body: formData,
       });

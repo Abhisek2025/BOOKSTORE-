@@ -36,7 +36,7 @@ function Login() {
   const onSubmit = async (data) => {
     try {
       const res = await axios.post(
-        "https://bookstore-host-l2xo.onrender.com",
+        "https://bookstore-host-l2xo.onrender.com/users/login",
         {
           email: data.email,
           password: data.password,
