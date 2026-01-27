@@ -31,32 +31,42 @@ function DashboardPage() {
   const userName = authUser?.user?.fullName || "User";
   const userEmail = authUser?.user?.email || "user@email.com";
 
-  // 🔒 lock body scroll on mobile sidebar open
+  /* ✅ FIXED: Safe scroll lock (mobile only) */
   useEffect(() => {
-    document.body.style.overflow = sidebarOpen ? "hidden" : "auto";
+    if (sidebarOpen && window.innerWidth < 768) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
   }, [sidebarOpen]);
 
   const linkClass = ({ isActive }) =>
-    `flex items-center gap-3 px-4 py-3 rounded-xl transition
+    `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200
      ${
        isActive
          ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow"
-         : "text-slate-600 hover:bg-slate-100"
+         : "text-slate-600 hover:bg-slate-100 hover:translate-x-1"
      }`;
 
   return (
-    <div className="relative flex min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200">
+    <div className="relative flex h-[100dvh] bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200">
 
       {/* ===== MOBILE HEADER ===== */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-30 h-16 bg-white flex items-center justify-between px-4 shadow">
-        <button onClick={() => setSidebarOpen(true)}>
-          <FiMenu size={22} />
-        </button>
-        <h2 className="font-semibold">Dashboard</h2>
+        <div className="flex items-center gap-3">
+          <button onClick={() => setSidebarOpen(true)}>
+            <FiMenu size={22} />
+          </button>
+          <h2 className="font-semibold text-lg">Dashboard</h2>
+        </div>
         <NotificationBell />
       </div>
 
-      {/* ===== OVERLAY ===== */}
+      {/* ===== MOBILE OVERLAY ===== */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black/40 z-40 md:hidden"
@@ -68,17 +78,16 @@ function DashboardPage() {
       <aside
         className={`
           fixed top-0 left-0 z-50
-          h-screen w-72
-          bg-white
-          shadow-xl
+          h-[100dvh] w-72
+          bg-white shadow-xl
           p-6
-          overflow-y-auto
+          overflow-y-auto overscroll-contain
           transform transition-transform duration-300
           ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
-          md:translate-x-0 md:static md:h-auto
+          md:translate-x-0 md:static
         `}
       >
-        {/* CLOSE (mobile) */}
+        {/* Close (mobile) */}
         <button
           className="absolute top-4 right-4 md:hidden"
           onClick={() => setSidebarOpen(false)}
@@ -86,7 +95,7 @@ function DashboardPage() {
           <FiX size={22} />
         </button>
 
-        {/* LOGO */}
+        {/* Logo */}
         <div className="flex items-center gap-3 mb-8">
           <div className="w-11 h-11 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-center">
             <FiGrid />
@@ -94,7 +103,7 @@ function DashboardPage() {
           <h2 className="text-xl font-bold">AbhiCloud</h2>
         </div>
 
-        {/* USER CARD */}
+        {/* User Card */}
         <div className="mb-8 p-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
           <p className="font-semibold">{userName}</p>
           <p className="text-sm truncate">{userEmail}</p>
@@ -110,7 +119,7 @@ function DashboardPage() {
           </button>
         </div>
 
-        {/* NAV */}
+        {/* Navigation */}
         <p className="text-xs text-slate-400 font-semibold mb-2">MAIN</p>
         <NavLink to="/" className={linkClass} onClick={() => setSidebarOpen(false)}>
           <FiHome /> Home
@@ -147,13 +156,13 @@ function DashboardPage() {
       </aside>
 
       {/* ===== CONTENT ===== */}
-      <main className="flex-1 p-4 sm:p-6 md:p-10 mt-16 md:mt-0">
+      <main className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-6 md:p-10 pt-20 md:pt-10">
         <motion.div
           key={location.pathname}
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="bg-white rounded-3xl shadow p-4 sm:p-6 min-h-[80vh]"
+          className="bg-white rounded-3xl shadow-md p-4 sm:p-6 min-h-[80vh]"
         >
           <DashboardStats />
           <Outlet />
