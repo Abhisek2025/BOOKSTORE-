@@ -29,9 +29,7 @@ function Navbar() {
 
   const userName = authUser?.user?.fullName || authUser?.fullName || "";
 
-  /* ===========================
-     SCROLL: hide down / show up
-     =========================== */
+  /* ================= SCROLL: hide down / show up (PERFORMANCE SAFE) ================= */
   useEffect(() => {
     const onScroll = () => {
       if (!ticking.current) {
@@ -41,15 +39,14 @@ function Navbar() {
           setScrolled(currentY > 20);
 
           if (currentY > lastScrollY.current && currentY > 80) {
-            setHidden(true);   // scrolling down
+            setHidden(true);
           } else {
-            setHidden(false);  // scrolling up
+            setHidden(false);
           }
 
           lastScrollY.current = currentY;
           ticking.current = false;
         });
-
         ticking.current = true;
       }
     };
@@ -58,9 +55,7 @@ function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* ===========================
-     SEARCH (debounced)
-     =========================== */
+  /* ================= SEARCH ================= */
   useEffect(() => {
     if (search.trim().length < 2) return;
     const timeout = setTimeout(() => {
@@ -82,17 +77,15 @@ function Navbar() {
 
   return (
     <>
-      {/* ===== NAVBAR ===== */}
+      {/* ================= NAVBAR ================= */}
       <motion.header
         initial={{ y: 0 }}
         animate={{ y: hidden ? "-100%" : "0%" }}
         transition={{ duration: 0.35, ease: "easeOut" }}
         className={`fixed top-0 left-0 w-full z-50
-          transition-all duration-300
-          ${
-            scrolled
-              ? "bg-white/80 dark:bg-base-300/80 backdrop-blur-md shadow-lg"
-              : "bg-white dark:bg-base-300"
+          ${scrolled
+            ? "bg-white/80 dark:bg-base-300/80 backdrop-blur-md shadow-lg"
+            : "bg-white dark:bg-base-300"
           }`}
       >
         <div className="max-w-screen-2xl mx-auto px-4 md:px-10">
@@ -119,24 +112,47 @@ function Navbar() {
 
             {/* CENTER (DESKTOP) */}
             <nav className="hidden lg:flex">
-              <ul className="flex gap-6 font-medium">{navItem}</ul>
+              <ul className="flex gap-2 font-medium">
+                {React.Children.map(navItem.props.children, (item) => (
+                  <li className="relative group px-3 py-2 rounded-full transition-all duration-300 hover:bg-pink-50 dark:hover:bg-base-200">
+                    <span className="relative z-10">{item}</span>
+                    <span
+                      className="
+                        absolute left-1/2 bottom-1
+                        h-[2px] w-0
+                        bg-gradient-to-r from-pink-500 to-rose-500
+                        transition-all duration-300
+                        group-hover:w-2/3
+                        group-hover:left-1/6
+                      "
+                    />
+                  </li>
+                ))}
+              </ul>
             </nav>
 
             {/* RIGHT */}
             <div className="flex items-center gap-3">
 
               {/* SEARCH (DESKTOP) */}
-              <div className="relative hidden md:block">
-                <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+              <div className="relative hidden md:block group">
+                <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-pink-500 transition" />
                 <input
                   type="text"
                   placeholder="Search books..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="
-                    input input-bordered
-                    rounded-full w-56 lg:w-64
-                    pl-10 focus:ring-2 focus:ring-pink-400
+                    w-56 lg:w-64
+                    rounded-full
+                    bg-base-100 dark:bg-base-200
+                    pl-11 pr-4 py-2.5
+                    border border-base-200 dark:border-base-300
+                    outline-none
+                    transition-all duration-300
+                    focus:border-pink-400
+                    focus:ring-2 focus:ring-pink-400/40
+                    hover:shadow-md
                   "
                 />
               </div>
@@ -193,7 +209,7 @@ function Navbar() {
         </div>
       </motion.header>
 
-      {/* ===== MOBILE DRAWER ===== */}
+      {/* ================= MOBILE DRAWER ================= */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/40"
@@ -202,36 +218,62 @@ function Navbar() {
           <motion.div
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="w-72 h-full bg-base-100 p-6 shadow-xl"
+            className="
+              w-80 max-w-[85%] h-full
+              bg-white/90 dark:bg-base-200/90
+              backdrop-blur-xl
+              p-6
+              shadow-2xl
+              rounded-r-3xl
+              flex flex-col
+            "
           >
+            {/* HEADER */}
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-bold">Menu</h2>
+              <h2 className="text-lg font-bold tracking-wide">Menu</h2>
               <FaTimes
-                className="text-xl cursor-pointer"
+                className="text-xl cursor-pointer transition-transform duration-300 hover:rotate-90 hover:text-pink-500"
                 onClick={() => setMobileOpen(false)}
               />
             </div>
 
-            {/* MOBILE SEARCH */}
-            <div className="relative mb-4">
-              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+            {/* SEARCH (MOBILE) */}
+            <div className="relative mb-5 group">
+              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-pink-500 transition" />
               <input
                 type="text"
                 placeholder="Search books..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="input input-bordered w-full pl-10 rounded-full"
+                className="
+                  w-full
+                  rounded-xl
+                  bg-base-100 dark:bg-base-200
+                  pl-11 pr-4 py-3
+                  border border-base-200 dark:border-base-300
+                  outline-none
+                  transition-all duration-300
+                  focus:border-pink-400
+                  focus:ring-2 focus:ring-pink-400/40
+                "
               />
             </div>
 
-            <ul className="menu gap-2">{navItem}</ul>
+            {/* MENU */}
+            <ul className="menu gap-1 font-medium">
+              {React.Children.map(navItem.props.children, (item) => (
+                <li className="rounded-xl transition-all duration-300 hover:bg-pink-50 dark:hover:bg-base-300 hover:pl-4">
+                  {item}
+                </li>
+              ))}
+            </ul>
           </motion.div>
         </div>
       )}
 
-      {/* Spacer */}
+      {/* SPACER */}
       <div className="h-16" />
     </>
   );
