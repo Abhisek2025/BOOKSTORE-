@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { FiBell, FiLock, FiMonitor } from "react-icons/fi";
+import { motion } from "framer-motion";
 
 function Settings() {
   const [settings, setSettings] = useState({
@@ -13,17 +14,24 @@ function Settings() {
   };
 
   return (
-    <div className="max-w-3xl">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      className="max-w-3xl mx-auto px-2 sm:px-4"
+    >
       {/* HEADER */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-800">Settings</h1>
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-xl sm:text-2xl font-bold text-slate-800">
+          Settings
+        </h1>
         <p className="text-slate-500 text-sm mt-1">
           Manage your account preferences and security
         </p>
       </div>
 
       {/* SETTINGS CARD */}
-      <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 space-y-6">
+      <div className="bg-white rounded-3xl shadow-xl border border-slate-100 divide-y divide-slate-100">
         <SettingItem
           icon={<FiBell />}
           title="Email Notifications"
@@ -48,36 +56,42 @@ function Settings() {
           onChange={() => toggle("appearance")}
         />
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 function SettingItem({ icon, title, description, checked, onChange }) {
   return (
-    <div className="flex items-center justify-between gap-4">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-6 hover:bg-slate-50 transition">
+      {/* LEFT */}
       <div className="flex items-start gap-4">
-        {/* ICON */}
-        <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg">
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-600 flex items-center justify-center text-lg shrink-0">
           {icon}
         </div>
 
-        {/* TEXT */}
         <div>
-          <p className="font-semibold text-slate-800">{title}</p>
-          <p className="text-sm text-slate-500">{description}</p>
+          <p className="font-semibold text-slate-800">
+            {title}
+          </p>
+          <p className="text-sm text-slate-500">
+            {description}
+          </p>
         </div>
       </div>
 
       {/* TOGGLE */}
       <button
         onClick={onChange}
-        className={`relative w-12 h-6 rounded-full transition
+        className={`
+          relative w-14 h-7 rounded-full transition-colors
           ${checked ? "bg-blue-600" : "bg-slate-300"}
         `}
       >
         <span
-          className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform
-            ${checked ? "translate-x-6" : ""}
+          className={`
+            absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white shadow
+            transition-transform
+            ${checked ? "translate-x-7" : ""}
           `}
         />
       </button>
