@@ -67,7 +67,7 @@ function Footer() {
   { icon: <FaGlobe />, link: "https://yourwebsite.com" },
   { icon: <FaTwitter />, link: "https://twitter.com/yourprofile" },
   { icon: <FaFacebookF />, link: "https://facebook.com/yourpage" },
-  { icon: <FaInstagram />, link: "https://instagram.com/yourprofile" },
+  { icon: <FaInstagram />, link: "https://www.instagram.com/abhisek_334_?igsh=MTliNjJwcXk3ZmF1bA%3D%3D" },
 ].map((item, index) => (
     <a
       key={index}
