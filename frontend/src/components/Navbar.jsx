@@ -92,9 +92,25 @@ function Navbar() {
 
           {/* CENTER */}
           <div className="hidden navbar-center lg:flex">
-            <ul className="gap-8 font-medium menu menu-horizontal">
-              {navItem}
-            </ul>
+            <ul
+  className="
+    mt-3 p-3
+    w-60
+    menu menu-sm
+    dropdown-content
+    bg-base-100 dark:bg-base-200
+    rounded-2xl
+    shadow-2xl
+    border border-base-200 dark:border-base-300
+    backdrop-blur-md
+    space-y-1
+    z-50
+    animate-fadeIn
+  "
+>
+  {navItem}
+</ul>
+
           </div>
 
           {/* RIGHT */}
