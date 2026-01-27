@@ -154,7 +154,7 @@ function Login() {
                          bg-pink-600 text-white font-semibold
                          hover:bg-pink-700 transition cursor-pointer"
             >
-              Login
+              Log in
             </button>
           </form>
 
@@ -170,7 +170,7 @@ function Login() {
                          text-pink-600 font-semibold
                          hover:bg-pink-500 hover:text-white transition"
             >
-              Signup Now
+              Sign in
             </Link>
           </div>
 

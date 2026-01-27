@@ -39,7 +39,7 @@ function DashboardPage() {
      }`;
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200">
+    <div className="flex min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 overflow-hidden">
       {/* MOBILE HEADER */}
       <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/90 backdrop-blur shadow z-50 flex items-center justify-between px-4">
         <button onClick={() => setSidebarOpen(true)}>
@@ -56,9 +56,13 @@ function DashboardPage() {
         transition={{ duration: 0.4 }}
         className={`
           fixed md:static z-40
-          w-80 h-full
+          w-72 sm:w-80
+          h-full
           bg-white/95 backdrop-blur-xl
-          shadow-2xl p-6 flex flex-col
+          shadow-2xl
+          p-6
+          flex flex-col
+          overflow-y-auto
           transform transition-transform duration-300
           ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
         `}
@@ -84,7 +88,9 @@ function DashboardPage() {
         {/* USER CARD */}
         <div className="mb-8 p-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
           <p className="font-semibold text-lg">{userName}</p>
-          <p className="text-sm text-blue-100 truncate">{userEmail}</p>
+          <p className="text-sm text-blue-100 truncate max-w-full">
+            {userEmail}
+          </p>
 
           <button
             onClick={() => navigate("/dashboard/profile")}
@@ -141,25 +147,24 @@ function DashboardPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="flex-1 p-6 md:p-10 mt-16 md:mt-0"
+        className="flex-1 p-4 sm:p-6 md:p-10 mt-16 md:mt-0"
       >
-       <motion.div
-  key={location.pathname}
-  initial={{ opacity: 0, y: 15 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.3 }}
-  className="
-    bg-white/95 backdrop-blur-xl
-    rounded-3xl shadow-xl
-    p-6 min-h-[80vh]
-    text-slate-800
-  "
->
-  <DashboardStats />
-
-  <Outlet />
-</motion.div>
-
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="
+            bg-white/95 backdrop-blur-xl
+            rounded-3xl shadow-xl
+            p-4 sm:p-6
+            min-h-[70vh] md:min-h-[80vh]
+            text-slate-800
+          "
+        >
+          <DashboardStats />
+          <Outlet />
+        </motion.div>
       </motion.main>
     </div>
   );
