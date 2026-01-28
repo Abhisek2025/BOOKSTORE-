@@ -240,38 +240,95 @@ function Navbar() {
             </div>
 
             {/* SEARCH (MOBILE) */}
-            <div className="relative mb-5 group">
-              <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-pink-500 transition" />
-              <input
-                type="text"
-                placeholder="Search books..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="
-                  w-full
-                  rounded-xl
-                  bg-base-100 dark:bg-base-200
-                  pl-11 pr-4 py-3
-                  border border-base-200 dark:border-base-300
-                  outline-none
-                  transition-all duration-300
-                  focus:border-pink-400
-                  focus:ring-2 focus:ring-pink-400/40
-                "
-              />
-            </div>
+           {mobileOpen && (
+  <div
+    className="
+      fixed inset-0 z-50
+      bg-gradient-to-r from-black/60 to-black/30
+      backdrop-blur-sm
+    "
+    onClick={() => setMobileOpen(false)}
+  >
+    <motion.div
+      initial={{ x: "-100%" }}
+      animate={{ x: 0 }}
+      transition={{
+        duration: 0.22,          // 🔥 faster
+        ease: [0.25, 0.8, 0.25, 1], // 🔥 smoother easing
+      }}
+      onClick={(e) => e.stopPropagation()}
+      className="
+        w-80 max-w-[85%] h-full
+        bg-white/95 dark:bg-base-200/95
+        backdrop-blur-2xl
+        p-6
+        shadow-[0_20px_50px_rgba(0,0,0,0.25)]
+        rounded-r-[2.5rem]
+        flex flex-col
+        border-r border-white/20 dark:border-base-300
+      "
+    >
+      {/* HEADER */}
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-lg font-bold tracking-wide">Menu</h2>
+        <FaTimes
+          className="
+            text-xl cursor-pointer
+            transition-all duration-200
+            hover:rotate-90 hover:text-pink-500
+            active:scale-90
+          "
+          onClick={() => setMobileOpen(false)}
+        />
+      </div>
 
-            {/* MENU */}
-            <ul className="menu gap-1 font-medium">
-              {React.Children.map(navItem.props.children, (item) => (
-                <li className="rounded-xl transition-all duration-300 hover:bg-pink-50 dark:hover:bg-base-300 hover:pl-4">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-      )}
+      {/* SEARCH (MOBILE) */}
+      <div className="relative mb-5 group">
+        <FaSearch className="
+          absolute left-4 top-1/2 -translate-y-1/2
+          text-gray-400
+          group-focus-within:text-pink-500
+          transition
+        " />
+        <input
+          type="text"
+          placeholder="Search books..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="
+            w-full
+            rounded-2xl
+            bg-base-100/80 dark:bg-base-300/60
+            pl-11 pr-4 py-3
+            border border-base-200/60 dark:border-base-300
+            outline-none
+            transition-all duration-200
+            focus:border-pink-400
+            focus:ring-2 focus:ring-pink-400/40
+          "
+        />
+      </div>
+
+      {/* MENU */}
+      <ul className="menu gap-1 font-medium">
+        {React.Children.map(navItem.props.children, (item) => (
+          <li
+            className="
+              rounded-xl
+              transition-all duration-200
+              hover:bg-pink-50 dark:hover:bg-base-300
+              hover:pl-4
+              active:scale-[0.98]
+            "
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
+    </motion.div>
+  </div>
+)}
+
 
       {/* SPACER */}
       <div className="h-16" />
